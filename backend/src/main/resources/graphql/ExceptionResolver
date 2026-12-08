@@ -1,0 +1,30 @@
+
+package com.jibi.common;
+
+import graphql.GraphQLError;
+import graphql.GraphqlErrorBuilder;
+import org.springframework.graphql.data.method.annotation.GraphQlExceptionHandler;
+import org.springframework.graphql.execution.ErrorType;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+
+@ControllerAdvice
+public class GraphQLExceptionResolver {
+
+    @GraphQlExceptionHandler(IllegalArgumentException.class)
+    public GraphQLError handleIllegalArgument(
+            IllegalArgumentException exception
+    ) {
+        return GraphqlErrorBuilder.newError()
+                .errorType(ErrorType.BAD_REQUEST)
+                .message(exception.getMessage())
+                .build();
+    }
+
+    @GraphQlExceptionHandler(Exception.class)
+    public GraphQLError handleGeneralException(Exception exception) {
+        return GraphqlErrorBuilder.newError()
+                .errorType(ErrorType.INTERNAL_ERROR)
+                .message("An unexpected error occurred.")
+                .build();
+    }
+}

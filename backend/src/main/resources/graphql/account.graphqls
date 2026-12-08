@@ -1,0 +1,35 @@
+
+type Account {
+    id: ID!
+    name: String!
+    type: String!
+    currency: String!
+    balance: Float!
+    allowOverdraft: Boolean!
+    active: Boolean!
+    createdAt: String!
+}
+
+extend type Query {
+    myAccounts: [Account!]!
+    myAccount(id: ID!): Account
+}
+
+extend type Mutation {
+    createAccount(
+        name: String!
+        type: String!
+        currency: String!
+        initialBalance: Float!
+    ): Account!
+
+updateAccount(
+    id: ID!
+    name: String
+    type: String
+    currency: String
+): Account!
+
+deactivateAccount(id: ID!): Account!
+
+}

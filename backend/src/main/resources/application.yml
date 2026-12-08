@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: jibi
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/jibi?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate        # Flyway howa li ye3mel el schema, mouch Hibernate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  graphql:
+    path: /graphql
+    schema:
+      locations: classpath:graphql/
+      file-extensions: .graphqls
+    graphiql:
+      enabled: true
+      path: /graphiql
+
+server:
+  port: 8080
+
+jibi:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
